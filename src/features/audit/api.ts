@@ -36,6 +36,8 @@ export const AUDIT_TABLE_LABELS: Record<string, string> = {
   org_members: 'Thành viên bộ phận',
   news_comments: 'Bình luận',
   contests: 'Cuộc thi',
+  chat_groups: 'Nhóm tin nhắn',
+  chat_inspections: 'Xem tin nhắn khi khiếu nại',
   backup: 'Sao lưu',
 }
 
@@ -58,6 +60,7 @@ const SUMMARY_LABELS: Record<string, string> = {
   plans: 'Kế hoạch công tác',
   comments: 'Bình luận',
   reactions: 'Cảm xúc bài viết',
+  chat: 'Tin nhắn nhóm',
   auth_options: 'Đăng nhập',
   site_chrome: 'Đầu và chân trang',
 }

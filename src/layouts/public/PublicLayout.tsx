@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet } from 'react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { BackToTop } from '@/components/ui/BackToTop'
+import { ChatDockMount } from '@/features/chat/ChatDockMount'
 import { getSupabase } from '@/lib/supabase'
 import { MainNav } from './MainNav'
 import { MarqueeBar } from './MarqueeBar'
@@ -53,6 +54,7 @@ export function PublicLayout() {
       <SiteFooter />
       <MobileBottomBar />
       <BackToTop aboveBottomBar={hasBottomBar} />
+      <ChatDockMount aboveBottomBar={hasBottomBar} />
     </div>
   )
 }

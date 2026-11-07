@@ -12,6 +12,7 @@ import {
   LayoutTemplate,
   ListTree,
   MessageSquare,
+  MessagesSquare,
   Network,
   Newspaper,
   NotebookText,
@@ -45,7 +46,16 @@ export interface AdminNavGroup {
 export const ADMIN_NAV: AdminNavGroup[] = [
   {
     label: 'Tổng quan',
-    items: [{ label: 'Bảng điều khiển', to: '/admin', icon: LayoutDashboard }],
+    items: [
+      { label: 'Bảng điều khiển', to: '/admin', icon: LayoutDashboard },
+      {
+        label: 'Tin nhắn',
+        to: '/admin/tin-nhan',
+        icon: MessagesSquare,
+        permission: 'chat.use',
+        module: 'chat',
+      },
+    ],
   },
   {
     label: 'Nội dung',

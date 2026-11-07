@@ -249,6 +249,200 @@ export type Database = {
           },
         ]
       }
+      chat_groups: {
+        Row: {
+          created_at: string
+          id: string
+          last_message_at: string | null
+          name: string
+          owner_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          name: string
+          owner_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          name?: string
+          owner_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_groups_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_inspections: {
+        Row: {
+          created_at: string
+          group_id: string | null
+          id: string
+          reason: string
+          title: string
+          viewer_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          group_id?: string | null
+          id?: string
+          reason: string
+          title: string
+          viewer_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          group_id?: string | null
+          id?: string
+          reason?: string
+          title?: string
+          viewer_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_inspections_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "chat_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_inspections_viewer_id_fkey"
+            columns: ["viewer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_members: {
+        Row: {
+          group_id: string
+          joined_at: string
+          last_read_at: string
+          user_id: string
+        }
+        Insert: {
+          group_id: string
+          joined_at?: string
+          last_read_at?: string
+          user_id: string
+        }
+        Update: {
+          group_id?: string
+          joined_at?: string
+          last_read_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_members_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "chat_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_messages: {
+        Row: {
+          content: string
+          created_at: string
+          group_id: string
+          id: string
+          recalled_at: string | null
+          reply_to: string | null
+          sender_id: string | null
+          sender_name: string
+        }
+        Insert: {
+          content?: string
+          created_at?: string
+          group_id: string
+          id?: string
+          recalled_at?: string | null
+          reply_to?: string | null
+          sender_id?: string | null
+          sender_name?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          group_id?: string
+          id?: string
+          recalled_at?: string | null
+          reply_to?: string | null
+          sender_id?: string | null
+          sender_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "chat_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_messages_reply_to_fkey"
+            columns: ["reply_to"]
+            isOneToOne: false
+            referencedRelation: "chat_messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_preferences: {
+        Row: {
+          hide_online: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          hide_online?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          hide_online?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       content_groups: {
         Row: {
           created_at: string
@@ -1508,6 +1702,29 @@ export type Database = {
         Args: { p_install_code: string }
         Returns: undefined
       }
+      chat_group_members: {
+        Args: { p_group: string }
+        Returns: {
+          avatar_url: string
+          full_name: string
+          joined_at: string
+          last_read_at: string
+          role: string
+          user_id: string
+        }[]
+      }
+      chat_groups_for_inspection: {
+        Args: never
+        Returns: {
+          created_at: string
+          id: string
+          last_message_at: string
+          member_count: number
+          name: string
+          owner_name: string
+        }[]
+      }
+      chat_unread_total: { Args: never; Returns: number }
       complete_install: { Args: never; Returns: undefined }
       contest_entries: {
         Args: { p_contest: string }
@@ -1524,6 +1741,10 @@ export type Database = {
           title: string
           total_reactions: number
         }[]
+      }
+      create_chat_group: {
+        Args: { p_member_ids?: string[]; p_name: string }
+        Returns: string
       }
       create_staff_account: {
         Args: { p_email: string; p_full_name: string; p_role: string }
@@ -1545,6 +1766,20 @@ export type Database = {
         Returns: undefined
       }
       increment_news_view: { Args: { p_news_id: string }; Returns: undefined }
+      inspect_chat_group: {
+        Args: { p_group: string; p_reason: string }
+        Returns: {
+          content: string
+          created_at: string
+          id: string
+          recalled_at: string
+          sender_name: string
+        }[]
+      }
+      invite_chat_members: {
+        Args: { p_group: string; p_user_ids: string[] }
+        Returns: number
+      }
       is_staff: { Args: never; Returns: boolean }
       list_accounts: {
         Args: never
@@ -1556,6 +1791,21 @@ export type Database = {
           is_active: boolean
           last_sign_in_at: string
           role: string
+        }[]
+      }
+      mark_chat_read: { Args: { p_group: string }; Returns: undefined }
+      my_chat_groups: {
+        Args: never
+        Returns: {
+          id: string
+          last_content: string
+          last_message_at: string
+          last_recalled: boolean
+          last_sender_name: string
+          member_count: number
+          name: string
+          owner_id: string
+          unread: number
         }[]
       }
       news_comment_like_counts: {
@@ -1574,9 +1824,23 @@ export type Database = {
           total: number
         }[]
       }
+      recall_chat_message: { Args: { p_message: string }; Returns: undefined }
       record_visit: { Args: never; Returns: undefined }
+      remove_chat_member: {
+        Args: { p_group: string; p_user: string }
+        Returns: undefined
+      }
       reset_staff_password: { Args: { p_user_id: string }; Returns: Json }
       restore_backup: { Args: { p_backup: Json }; Returns: Json }
+      search_chat_staff: {
+        Args: { p_query?: string }
+        Returns: {
+          email: string
+          full_name: string
+          id: string
+          role: string
+        }[]
+      }
       search_news: {
         Args: { p_limit?: number; p_offset?: number; p_query: string }
         Returns: {
@@ -1610,6 +1874,10 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      transfer_chat_owner: {
+        Args: { p_group: string; p_user: string }
+        Returns: undefined
       }
     }
     Enums: {

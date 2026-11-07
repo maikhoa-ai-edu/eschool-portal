@@ -2,6 +2,22 @@
 
 Mỗi bản phát hành có một mục ở đây; workflow phát hành lấy nội dung này làm ghi chú. Số phiên bản website và số phiên bản cơ sở dữ liệu tách riêng: cơ sở dữ liệu chỉ tăng số khi cấu trúc đổi.
 
+## 0.15.0
+
+Cần nâng cấp cơ sở dữ liệu lên 0.15.0 (trang Cập nhật hướng dẫn cách làm). Sao lưu trước khi nâng cấp.
+
+- **Tin nhắn nhóm** cho cán bộ, giáo viên: mục mới **Tin nhắn** trong trang quản trị. Tin hiện ngay, không cần tải lại trang. Có trả lời một tin, biểu tượng cảm xúc, "Đã xem", chấm đỏ báo tin chưa đọc ở menu và chuông.
+- Nhóm kín: chỉ **Quản trị** (Quản trị viên cấp cao, Quản trị nội dung) và **Giáo viên** được tạo nhóm. Trưởng nhóm mời từng người, xóa người, đổi tên, chuyển quyền trưởng nhóm, giải tán nhóm. Chỉ mời được cán bộ, giáo viên đang hoạt động; thành viên tự đăng ký (phụ huynh, học sinh) không thấy mục này. Người rời nhóm hoặc bị khóa tài khoản không đọc được tin nữa.
+- **Bong bóng chat nổi** ở góc phải dưới trên mọi trang, cả trang công khai, chỉ hiện với cán bộ đã đăng nhập: số tin chưa đọc cập nhật ngay, có tin mới thì bật hộp báo nhỏ, bấm vào mở cửa sổ chat thu nhỏ ngay trên trang đang xem. Khách xem trang không thấy và không tải thêm gì. Đây là thay đổi giao diện chung; ở trường đang chạy, chỉ hiện khi bật module.
+- **Ai đang online**: chấm xanh cạnh người cùng nhóm đang mở website và dòng "Đang online: …". Chỉ thấy người cùng nhóm với mình. Mỗi người tự chọn được **Ẩn trạng thái online** (khi ẩn thì cũng không thấy ai).
+- Đang ở tab khác thì tiêu đề tab nhấp nháy "(1) Tin nhắn mới". Âm báo và thông báo của trình duyệt mặc định tắt, mỗi người tự bật trong **Cài đặt tin nhắn**.
+- Thu hồi tin của mình trong 24 giờ. Người khác thấy "Tin nhắn đã được thu hồi"; nội dung gốc được giữ kín để xử lý khiếu nại.
+- **Xem khi có khiếu nại**: chỉ Quản trị viên cấp cao, phải ghi lý do, chỉ đọc. Mỗi lần xem ghi vào Nhật ký. Các nhóm đều có dòng báo điều này.
+- Chỉ gửi chữ (tối đa 2.000 ký tự một tin), mỗi nhóm tối đa 100 người. Tin quá 12 tháng tự xóa.
+- Tin nhắn **không nằm trong file sao lưu** vì là nội dung riêng. Khôi phục trong cùng project thì tin nhắn còn nguyên; khôi phục sang project mới thì không có tin nhắn và nhóm.
+- Module **Tin nhắn nhóm** tắt sẵn ở trường đang chạy, bật trong Quản trị → Module.
+- Điện thoại không nhận thông báo đẩy khi có tin mới; người dùng mở website để xem.
+
 ## 0.14.0
 
 Cần nâng cấp cơ sở dữ liệu lên 0.14.0 (trang Cập nhật hướng dẫn cách làm). Sao lưu trước khi nâng cấp.

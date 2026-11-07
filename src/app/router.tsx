@@ -191,6 +191,20 @@ const adminContentRoutes: RouteObject[] = [
   adminSection('cuoc-thi', 'topics.manage', [
     { index: true, lazy: page(() => import('@/features/contests/ContestsAdminPage'), 'ContestsAdminPage') },
   ]),
+  adminSection('tin-nhan', 'chat.use', [
+    { index: true, lazy: page(() => import('@/features/chat/ChatPage'), 'ChatPage') },
+    {
+      path: 'khieu-nai',
+      element: (
+        <RequirePermission permission="chat.inspect">
+          <Outlet />
+        </RequirePermission>
+      ),
+      children: [
+        { index: true, lazy: page(() => import('@/features/chat/ChatInspectPage'), 'ChatInspectPage') },
+      ],
+    },
+  ]),
   adminSection('trang-chu', 'homepage.manage', [
     {
       index: true,

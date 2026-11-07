@@ -46,8 +46,7 @@ function UtilityBar() {
       <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-4">
         <p className="truncate">
           <time dateTime={now.toISOString()}>
-            {timeFormat.format(now)} ·{' '}
-            {/* Điện thoại không đủ chỗ cho thứ trong tuần cạnh các icon */}
+            {timeFormat.format(now)} · {/* Điện thoại không đủ chỗ cho thứ trong tuần cạnh các icon */}
             <span className="sm:hidden">{shortDateFormat.format(now)}</span>
             <span className="hidden sm:inline">{date.charAt(0).toUpperCase() + date.slice(1)}</span>
           </time>

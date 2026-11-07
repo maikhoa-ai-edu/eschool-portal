@@ -6,6 +6,7 @@ import { SchoolLogo } from '@/components/SchoolLogo'
 import { BackToTop } from '@/components/ui/BackToTop'
 import { CountBadge } from '@/components/ui/CountBadge'
 import { ROLE_LABELS, useAuth } from '@/features/auth/auth-context'
+import { ChatDockMount } from '@/features/chat/ChatDockMount'
 import { useSite } from '@/features/site/site-context'
 import { fetchSchemaVersion, SCHEMA_VERSION_QUERY_KEY } from '@/features/system/versions'
 import { cn } from '@/lib/cn'
@@ -256,6 +257,7 @@ export function AdminLayout() {
       </main>
       <AdminFooter />
       <BackToTop />
+      <ChatDockMount />
     </div>
   )
 }

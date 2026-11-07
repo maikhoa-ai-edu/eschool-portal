@@ -13,8 +13,9 @@ select ok(pg_temp.perm('BAN_GIAM_HIEU', 'comments.manage'), 'Ban giám hiệu du
 select ok(not pg_temp.perm('BAN_GIAM_HIEU', 'users.manage'), 'Ban giám hiệu không quản lý tài khoản');
 select is_empty(
   $$select permission from public.role_permissions where role = 'ADMIN'
-    except select permission from public.role_permissions where role = 'BAN_GIAM_HIEU'$$,
-  'Ban giám hiệu có mọi quyền của ADMIN (kể cả organization.manage)'
+    except select permission from public.role_permissions where role = 'BAN_GIAM_HIEU'
+    except select 'chat.create'$$,
+  'Ban giám hiệu có mọi quyền của ADMIN trừ tạo nhóm tin nhắn (kể cả organization.manage)'
 );
 select ok(pg_temp.perm('TO_TRUONG', 'plans.manage') and pg_temp.perm('TO_TRUONG', 'documents.manage'), 'Tổ trưởng lập kế hoạch, đăng văn bản');
 select ok(not pg_temp.perm('TO_TRUONG', 'news.publish'), 'Tổ trưởng không tự đăng tin');

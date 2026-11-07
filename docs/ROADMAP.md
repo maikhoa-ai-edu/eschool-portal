@@ -111,6 +111,15 @@ Xây lại từ `school-news-platform` (bản demo trường THCS & THPT Vĩnh P
           một lượt; CSDL khóa thêm/đổi/bỏ sau hạn bình chọn. Lượt chia sẻ không đếm. Nút Sao chép liên kết
     - [x] Bình luận kiểu Facebook (trả lời một cấp, `news_comment_likes`), thanh "Quản trị" trên trang công khai (`AdminShortcuts`),
           tác giả sửa bài đã đăng của mình thì bài về Chờ duyệt (`private.is_contest_entry`: bài dự thi đã đăng không sửa được)
+  - [x] Bản 0.15.0 (schema 0.15.0): tin nhắn nhóm cho cán bộ, giáo viên
+    - [x] Bong bóng chat nổi trên mọi trang (`ChatDockMount`, tải lười, chỉ cán bộ), hộp báo tin mới, cửa sổ chat thu nhỏ;
+          ai đang online bằng Realtime Presence, kênh riêng từng nhóm (`chat-presence:<id>`, chính sách trên `realtime.messages`),
+          `chat_preferences.hide_online`; nhấp nháy tiêu đề tab, âm báo và thông báo trình duyệt tự bật theo máy
+    - [x] Bảng `chat_groups`, `chat_members`, `chat_messages` (Realtime + RLS), module `chat` tắt sẵn cho trường đang chạy;
+          quyền `chat.use` (mọi nhóm cán bộ), `chat.create` (Quản trị viên cấp cao, Quản trị nội dung, Giáo viên), `chat.inspect` (Quản trị viên cấp cao)
+    - [x] Thu hồi trong 24 giờ (nội dung gốc ở `private.chat_recalled`), xem khi khiếu nại ghi `chat_inspections` + Nhật ký,
+          chống gửi dồn 20 tin/10 giây, tin quá 12 tháng tự xóa khi có tin mới, không nằm trong sao lưu
+    - [ ] Để sau: gửi ảnh có giới hạn dung lượng, thông báo đẩy (Web Push)
   - [ ] Đợt C: chỉnh hướng dẫn theo thực tế, phát hành gói, cài cho trường thứ hai trên Vercel (đã chạy: Vĩnh Hòa, fork riêng, tên miền .edu.vn) rồi cPanel
   - [x] Xóa tên trường khác khỏi ảnh `khuon-vien` (phủ biển trống) và `thu-vien` (cắt bỏ băng rôn) trong seed; thay ảnh thật khi có
   - [ ] Đợt D: nghiệm thu với người không chuyên, phát hành công khai 1.0.0

@@ -177,6 +177,7 @@ export const MODULE_KEYS = [
   'reactions',
   'pages',
   'topics',
+  'chat',
 ] as const
 export type ModuleKey = (typeof MODULE_KEYS)[number]
 

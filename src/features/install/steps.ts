@@ -34,4 +34,8 @@ export const MODULE_INFO: Record<string, { label: string; description: string }>
     label: 'Chuyên đề',
     description: 'Trang chuyên đề riêng cho một chủ đề, phong trào của nhà trường.',
   },
+  chat: {
+    label: 'Tin nhắn nhóm',
+    description: 'Cán bộ, giáo viên nhắn tin trong nhóm kín do Quản trị hoặc Giáo viên tạo và mời vào.',
+  },
 }
