@@ -117,6 +117,7 @@ const MODULE_LINKS: Array<{ module: ModuleKey | null; title: string; url: string
   { module: 'videos', title: 'Thư viện video', url: '/video' },
   { module: 'resources', title: 'Tài nguyên', url: '/tai-nguyen' },
   { module: 'plans', title: 'Kế hoạch công tác', url: '/ke-hoach' },
+  { module: 'exams', title: 'Tra cứu phòng thi', url: '/tra-cuu-phong-thi' },
 ]
 
 /** Gợi ý liên kết khi thêm mục menu: trang chức năng, chuyên mục tin, trang tĩnh đã đăng. */

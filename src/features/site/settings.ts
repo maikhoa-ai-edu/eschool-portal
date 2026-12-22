@@ -178,6 +178,7 @@ export const MODULE_KEYS = [
   'pages',
   'topics',
   'chat',
+  'exams',
 ] as const
 export type ModuleKey = (typeof MODULE_KEYS)[number]
 

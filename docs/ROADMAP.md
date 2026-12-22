@@ -120,6 +120,10 @@ Xây lại từ `school-news-platform` (bản demo trường THCS & THPT Vĩnh P
     - [x] Thu hồi trong 24 giờ (nội dung gốc ở `private.chat_recalled`), xem khi khiếu nại ghi `chat_inspections` + Nhật ký,
           chống gửi dồn 20 tin/10 giây, tin quá 12 tháng tự xóa khi có tin mới, không nằm trong sao lưu
     - [ ] Để sau: gửi ảnh có giới hạn dung lượng, thông báo đẩy (Web Push)
+  - [x] Bản 0.16.0 (schema 0.16.0): tra cứu phòng thi (`exams`, `exam_sessions`, `exam_candidates` với `rooms` jsonb môn → phòng,
+        view `exam_classes`), trang `/tra-cuu-phong-thi` tra theo họ tên + lớp và xem cả lớp (sao chép cho Zalo, in), hạn hiển thị
+        `visible_until`; module `exams` tắt sẵn cho trường đang chạy; không lưu ngày sinh, nơi sinh, mã HS; thí sinh không nằm trong sao lưu
+    - [ ] Để sau: trang quản trị nhập danh sách (dán từ Excel) và lịch thi
   - [ ] Đợt C: chỉnh hướng dẫn theo thực tế, phát hành gói, cài cho trường thứ hai trên Vercel (đã chạy: Vĩnh Hòa, fork riêng, tên miền .edu.vn) rồi cPanel
   - [x] Xóa tên trường khác khỏi ảnh `khuon-vien` (phủ biển trống) và `thu-vien` (cắt bỏ băng rôn) trong seed; thay ảnh thật khi có
   - [ ] Đợt D: nghiệm thu với người không chuyên, phát hành công khai 1.0.0

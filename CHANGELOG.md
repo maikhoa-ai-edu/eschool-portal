@@ -2,6 +2,18 @@
 
 Mỗi bản phát hành có một mục ở đây; workflow phát hành lấy nội dung này làm ghi chú. Số phiên bản website và số phiên bản cơ sở dữ liệu tách riêng: cơ sở dữ liệu chỉ tăng số khi cấu trúc đổi.
 
+## 0.16.0
+
+Cần nâng cấp cơ sở dữ liệu lên 0.16.0 (trang Cập nhật hướng dẫn cách làm). Sao lưu trước khi nâng cấp.
+
+- **Tra cứu phòng thi** (trang mới `/tra-cuu-phong-thi`): học sinh, phụ huynh chọn lớp và nhập họ tên (gõ có dấu hay không dấu đều được) để xem số báo danh và lịch thi của mình. Mỗi môn ghi ngày, buổi, thời gian làm bài, giờ mở đề, giờ làm bài và phòng thi. Chỉ hiện các môn em đó thi. Hai em trùng tên trong một lớp thì hiện cả hai, phân biệt bằng số báo danh.
+- Thẻ **Danh sách lớp**: chọn lớp để xem cả lớp (STT, họ tên, số báo danh, phòng thi từng môn) và lịch thi của khối. Có nút **Sao chép danh sách** (dán thẳng vào Zalo), **Sao chép liên kết** (liên kết mở đúng lớp đang xem) và **In**.
+- Mỗi kỳ thi có ghi chú, trạng thái công bố và **hạn hiển thị**: quá hạn thì khách không còn thấy, quản trị vẫn xem được. Có nhiều kỳ thi đang công bố thì trang có ô chọn kỳ thi.
+- Chỉ lưu họ tên, lớp, số báo danh, phòng thi. Không có ngày sinh, nơi sinh, mã học sinh. Ai mở trang cũng xem được danh sách lớp của kỳ đang công bố.
+- Lần này dữ liệu nhập bằng SQL tạo sẵn từ file danh sách; chưa có trang nhập trong quản trị. Quyền quản lý dữ liệu: Quản trị viên cấp cao, Quản trị nội dung, Ban giám hiệu.
+- Danh sách thí sinh **không nằm trong file sao lưu** (dữ liệu học sinh, dùng ngắn hạn, nhập lại được từ file gốc).
+- Module **Tra cứu phòng thi** tắt sẵn ở trường đang chạy, bật trong Quản trị → Module. Thêm mục menu trỏ tới `/tra-cuu-phong-thi` (có trong danh sách gợi ý khi thêm mục menu).
+
 ## 0.15.0
 
 Cần nâng cấp cơ sở dữ liệu lên 0.15.0 (trang Cập nhật hướng dẫn cách làm). Sao lưu trước khi nâng cấp.

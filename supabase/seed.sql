@@ -599,3 +599,33 @@ insert into public.topics (title, slug, badge, summary, hero_image, hero_color, 
      jsonb_build_object('id', 'bai-du-thi', 'type', 'contest', 'area', 'main', 'enabled', true, 'title', 'Bài dự thi',
        'contest_id', '00000000-0000-0000-0000-0000000000f5', 'sort', 'newest', 'limit', 24)
    ));
+
+-- Tra cứu phòng thi (0.16.0): một kỳ thi mẫu, lịch hai khối, vài thí sinh (tên giả)
+insert into public.exams (id, title, note, status, visible_until) values
+  ('00000000-0000-0000-0000-0000000000e1', 'Kiểm tra cuối học kỳ I',
+   'Thí sinh có mặt tại phòng thi trước giờ mở đề 10 phút, mang theo thẻ học sinh.', 'published', now() + interval '30 days');
+insert into public.exam_sessions (exam_id, grade, subject, exam_date, period, duration_minutes, open_time, start_time, end_time) values
+  ('00000000-0000-0000-0000-0000000000e1', 6, 'Ngữ văn', current_date + 7, 'morning', 90, '07:15', '07:20', '08:50'),
+  ('00000000-0000-0000-0000-0000000000e1', 6, 'Tiếng Anh', current_date + 7, 'morning', 45, '09:00', '09:05', '09:50'),
+  ('00000000-0000-0000-0000-0000000000e1', 6, 'Toán', current_date + 8, 'morning', 90, '07:15', '07:20', '08:50'),
+  ('00000000-0000-0000-0000-0000000000e1', 10, 'Ngữ văn', current_date + 7, 'afternoon', 90, '13:15', '13:20', '14:50'),
+  ('00000000-0000-0000-0000-0000000000e1', 10, 'Toán', current_date + 8, 'afternoon', 90, '13:15', '13:20', '14:50'),
+  ('00000000-0000-0000-0000-0000000000e1', 10, 'Vật lí', current_date + 9, 'afternoon', 45, '13:15', '13:20', '14:05'),
+  ('00000000-0000-0000-0000-0000000000e1', 10, 'Địa lí', current_date + 9, 'afternoon', 45, '14:15', '14:20', '15:05');
+insert into public.exam_candidates (exam_id, grade, class_name, full_name, candidate_number, rooms, sort_order) values
+  ('00000000-0000-0000-0000-0000000000e1', 6, '6A1', 'Nguyễn Minh Anh', '60000001',
+   '{"Ngữ văn": "Phòng 1", "Tiếng Anh": "Phòng 1", "Toán": "Phòng 1"}', 1),
+  ('00000000-0000-0000-0000-0000000000e1', 6, '6A1', 'Trần Gia Bảo', '60000002',
+   '{"Ngữ văn": "Phòng 1", "Tiếng Anh": "Phòng 1", "Toán": "Phòng 1"}', 2),
+  ('00000000-0000-0000-0000-0000000000e1', 6, '6A1', 'Lê Thị Ngọc Hân', '60000003',
+   '{"Ngữ văn": "Phòng 2", "Tiếng Anh": "Phòng 2", "Toán": "Phòng 2"}', 3),
+  ('00000000-0000-0000-0000-0000000000e1', 6, '6A2', 'Phạm Quốc Khánh', '60000004',
+   '{"Ngữ văn": "Phòng 2", "Tiếng Anh": "Phòng 2", "Toán": "Phòng 2"}', 1),
+  ('00000000-0000-0000-0000-0000000000e1', 10, '10A1', 'Võ Thanh Tâm', '10000001',
+   '{"Ngữ văn": "Phòng 1", "Toán": "Phòng 1", "Vật lí": "Phòng 2"}', 1),
+  ('00000000-0000-0000-0000-0000000000e1', 10, '10A1', 'Huỳnh Thị Kiều', '10000002',
+   '{"Ngữ văn": "Phòng 1", "Toán": "Phòng 1", "Vật lí": "Phòng 2"}', 2),
+  ('00000000-0000-0000-0000-0000000000e1', 10, '10A1', 'Huỳnh Thị Kiều', '10000003',
+   '{"Ngữ văn": "Phòng 1", "Toán": "Phòng 1", "Vật lí": "Phòng 3"}', 3),
+  ('00000000-0000-0000-0000-0000000000e1', 10, '10A2', 'Đặng Văn Lộc', '10000004',
+   '{"Ngữ văn": "Phòng 2", "Toán": "Phòng 2", "Địa lí": "Phòng 1"}', 1);

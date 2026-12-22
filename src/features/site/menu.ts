@@ -57,6 +57,7 @@ const MODULE_PATHS: Array<[ModuleKey, string]> = [
   ['videos', '/video'],
   ['resources', '/tai-nguyen'],
   ['plans', '/ke-hoach'],
+  ['exams', '/tra-cuu-phong-thi'],
 ]
 
 export function moduleOfUrl(url: string): ModuleKey | null {

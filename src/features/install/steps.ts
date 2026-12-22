@@ -38,4 +38,8 @@ export const MODULE_INFO: Record<string, { label: string; description: string }>
     label: 'Tin nhắn nhóm',
     description: 'Cán bộ, giáo viên nhắn tin trong nhóm kín do Quản trị hoặc Giáo viên tạo và mời vào.',
   },
+  exams: {
+    label: 'Tra cứu phòng thi',
+    description: 'Học sinh nhập họ tên và lớp để xem số báo danh, phòng thi, lịch thi; giáo viên xem cả lớp.',
+  },
 }

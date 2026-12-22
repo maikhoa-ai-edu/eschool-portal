@@ -74,6 +74,9 @@ const publicModuleRoutes: RouteObject[] = [
   publicModule('ke-hoach', 'plans', [
     { index: true, lazy: page(() => import('@/features/plans/PublicPlanPage'), 'PublicPlanPage') },
   ]),
+  publicModule('tra-cuu-phong-thi', 'exams', [
+    { index: true, lazy: page(() => import('@/features/exams/ExamLookupPage'), 'ExamLookupPage') },
+  ]),
   publicModule('trang', 'pages', [
     { index: true, element: <Navigate to="/" replace /> },
     { path: ':slug', lazy: page(() => import('@/features/pages/public/StaticPage'), 'StaticPage') },

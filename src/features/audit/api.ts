@@ -38,6 +38,7 @@ export const AUDIT_TABLE_LABELS: Record<string, string> = {
   contests: 'Cuộc thi',
   chat_groups: 'Nhóm tin nhắn',
   chat_inspections: 'Xem tin nhắn khi khiếu nại',
+  exams: 'Kỳ thi (tra cứu phòng thi)',
   backup: 'Sao lưu',
 }
 

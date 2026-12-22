@@ -15,6 +15,7 @@ const MODULE_PAGES: Array<{ module: ModuleKey; title: string; url: string }> = [
   { module: 'resources', title: 'Tài nguyên', url: '/tai-nguyen' },
   { module: 'plans', title: 'Kế hoạch công tác', url: '/ke-hoach' },
   { module: 'topics', title: 'Chuyên đề', url: '/chuyen-de' },
+  { module: 'exams', title: 'Tra cứu phòng thi', url: '/tra-cuu-phong-thi' },
 ]
 
 function collectUrls(nodes: MenuNode[]): string[] {

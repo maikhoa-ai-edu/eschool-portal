@@ -606,6 +606,127 @@ export type Database = {
           },
         ]
       }
+      exam_candidates: {
+        Row: {
+          candidate_number: string
+          class_name: string
+          exam_id: string
+          full_name: string
+          grade: number
+          id: string
+          rooms: Json
+          sort_order: number
+        }
+        Insert: {
+          candidate_number?: string
+          class_name: string
+          exam_id: string
+          full_name: string
+          grade: number
+          id?: string
+          rooms?: Json
+          sort_order?: number
+        }
+        Update: {
+          candidate_number?: string
+          class_name?: string
+          exam_id?: string
+          full_name?: string
+          grade?: number
+          id?: string
+          rooms?: Json
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_candidates_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exam_sessions: {
+        Row: {
+          duration_minutes: number | null
+          end_time: string | null
+          exam_date: string
+          exam_id: string
+          grade: number
+          id: string
+          note: string
+          open_time: string | null
+          period: string
+          start_time: string | null
+          subject: string
+        }
+        Insert: {
+          duration_minutes?: number | null
+          end_time?: string | null
+          exam_date: string
+          exam_id: string
+          grade: number
+          id?: string
+          note?: string
+          open_time?: string | null
+          period?: string
+          start_time?: string | null
+          subject: string
+        }
+        Update: {
+          duration_minutes?: number | null
+          end_time?: string | null
+          exam_date?: string
+          exam_id?: string
+          grade?: number
+          id?: string
+          note?: string
+          open_time?: string | null
+          period?: string
+          start_time?: string | null
+          subject?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_sessions_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exams: {
+        Row: {
+          created_at: string
+          id: string
+          note: string
+          status: string
+          title: string
+          updated_at: string
+          visible_until: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          note?: string
+          status?: string
+          title: string
+          updated_at?: string
+          visible_until?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          note?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          visible_until?: string | null
+        }
+        Relationships: []
+      }
       homepage_slides: {
         Row: {
           created_at: string
@@ -1695,7 +1816,23 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      exam_classes: {
+        Row: {
+          candidate_count: number | null
+          class_name: string | null
+          exam_id: string | null
+          grade: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_candidates_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       bootstrap_super_admin: {
